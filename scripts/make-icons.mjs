@@ -29,24 +29,19 @@ const rrect = (x, y, w, h, r) => (px, py) => {
   return Math.hypot(qx, qy) <= r;
 };
 const ell = (cx, cy, rx, ry) => (px, py) => ((px - cx) / rx) ** 2 + ((py - cy) / ry) ** 2 <= 1;
-// smile-ish arcs: a ring segment below center
-const arc = (cx, cy, r, w, up) => (px, py) => {
-  const d = Math.hypot(px - cx, py - cy);
-  return Math.abs(d - r) <= w / 2 && (up ? py < cy - r * 0.35 : py > cy + r * 0.35);
-};
 
 // Layers, last wins. Coordinates in the 100x100 icon space. Full-bleed background (iOS rounds corners).
 const layers = [
-  [() => true, '#2a1b4d'],
-  [rrect(6, 36, 14, 34, 5), '#ff5fa2'],
-  [rrect(80, 36, 14, 34, 5), '#ff5fa2'],
-  [rrect(14, 47, 72, 11, 5.5), '#b9a7ff'],
-  [ell(50, 54, 24, 24), '#ffd23f'],
-  [ell(37, 60, 4.5, 3), '#ff8fab'],
-  [ell(63, 60, 4.5, 3), '#ff8fab'],
-  [arc(42, 51.5, 4, 3, true), '#2a1b4d'],
-  [arc(58, 51.5, 4, 3, true), '#2a1b4d'],
-  [arc(50, 56, 6.5, 3, false), '#2a1b4d'],
+  [() => true, '#8e1631'],
+  [rrect(10, 50, 80, 6, 3), '#e4e0ee'],
+  [ell(12, 53, 14, 14), '#1a1522'],
+  [ell(88, 53, 14, 14), '#1a1522'],
+  [ell(50, 45, 28, 28), '#6b3012'],
+  [ell(50, 57, 28, 25), '#ffd23f'],
+  [ell(40, 51, 3.4, 3.4), '#34101d'],
+  [ell(60, 51, 3.4, 3.4), '#34101d'],
+  [ell(42, 64, 10, 5), '#6b3012'],
+  [ell(58, 64, 10, 5), '#6b3012'],
 ].map(([f, c]) => [f, rgb(c)]);
 
 function png(size) {

@@ -21,14 +21,14 @@ const FULL_A: SplitDay = { name: 'Full Body A', items: [p('squat', 3, '6-10'), p
 const FULL_B: SplitDay = { name: 'Full Body B', items: [p('legpress', 3, '10-15'), p('ohp', 3, '6-10'), p('pulldown', 3, '8-12'), p('legcurl', 2, '10-15'), p('incline', 2, '8-12'), p('pushdown', 2, '10-15')] };
 const FULL_C: SplitDay = { name: 'Full Body C', items: [p('lunge', 3, '8-12'), p('incline', 3, '8-12'), p('cablerow', 3, '10-12'), p('hipthrust', 2, '8-12'), p('calf', 3, '10-15'), p('crunch', 2, '10-15')] };
 
-const UPPER_A: SplitDay = { name: 'Upper A', items: [p('bench', 4, '6-10'), p('row', 4, '6-10'), p('ohp', 3, '8-12'), p('pulldown', 3, '8-12'), p('curl', 2, '10-15'), p('pushdown', 2, '10-15')] };
-const LOWER_A: SplitDay = { name: 'Lower A', items: [p('squat', 4, '6-10'), p('rdl', 3, '8-10'), p('legext', 3, '10-15'), p('legcurl', 3, '10-15'), p('calf', 4, '10-15'), p('crunch', 3, '10-15')] };
-const UPPER_B: SplitDay = { name: 'Upper B', items: [p('incline', 4, '8-12'), p('pullup', 4, '6-10'), p('lateral', 4, '12-20'), p('cablerow', 3, '10-12'), p('hammer', 3, '10-15'), p('skull', 3, '10-15')] };
-const LOWER_B: SplitDay = { name: 'Lower B', items: [p('legpress', 4, '10-15'), p('hipthrust', 3, '8-12'), p('lunge', 3, '10-12'), p('legcurl', 3, '10-15'), p('calf', 4, '10-15'), p('legraise', 3, '10-15')] };
+const UPPER_A: SplitDay = { name: 'Upper A', items: [p('bench', 5, '6-10'), p('row', 4, '6-10'), p('ohp', 3, '8-12'), p('pulldown', 3, '8-12'), p('curl', 2, '10-15'), p('pushdown', 2, '10-15')] };
+const LOWER_A: SplitDay = { name: 'Lower A', items: [p('squat', 4, '6-10'), p('rdl', 3, '8-10'), p('legext', 3, '10-15'), p('legcurl', 3, '10-15'), p('calf', 5, '10-15'), p('crunch', 5, '10-15')] };
+const UPPER_B: SplitDay = { name: 'Upper B', items: [p('incline', 5, '8-12'), p('pullup', 4, '6-10'), p('lateral', 4, '12-20'), p('cablerow', 3, '10-12'), p('hammer', 3, '10-15'), p('skull', 3, '10-15')] };
+const LOWER_B: SplitDay = { name: 'Lower B', items: [p('legpress', 4, '10-15'), p('hipthrust', 3, '8-12'), p('lunge', 3, '10-12'), p('legcurl', 3, '10-15'), p('calf', 5, '10-15'), p('legraise', 5, '10-15')] };
 
 const PUSH: SplitDay = { name: 'Push', items: [p('bench', 4, '6-10'), p('ohp', 3, '8-12'), p('incline', 3, '8-12'), p('lateral', 4, '12-20'), p('pushdown', 3, '10-15'), p('skull', 2, '10-15')] };
 const PULL: SplitDay = { name: 'Pull', items: [p('pullup', 4, '6-10'), p('row', 3, '8-10'), p('cablerow', 3, '10-12'), p('rearfly', 3, '12-20'), p('curl', 3, '10-15'), p('hammer', 2, '10-15')] };
-const LEGS: SplitDay = { name: 'Legs', items: [p('squat', 4, '6-10'), p('rdl', 3, '8-10'), p('legpress', 3, '10-15'), p('legcurl', 3, '10-15'), p('calf', 4, '10-15'), p('crunch', 3, '10-15')] };
+const LEGS: SplitDay = { name: 'Legs', items: [p('squat', 4, '6-10'), p('rdl', 3, '8-10'), p('legpress', 3, '10-15'), p('legcurl', 3, '10-15'), p('hipthrust', 2, '8-12'), p('calf', 5, '10-15'), p('crunch', 5, '10-15')] };
 
 const CHEST: SplitDay = { name: 'Chest', items: [p('bench', 4, '6-10'), p('incline', 4, '8-12'), p('fly', 4, '12-15'), p('crunch', 3, '10-15')] };
 const BACK: SplitDay = { name: 'Back', items: [p('pullup', 4, '6-10'), p('row', 4, '8-10'), p('cablerow', 4, '10-12'), p('pulldown', 3, '10-12')] };

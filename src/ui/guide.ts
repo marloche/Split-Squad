@@ -8,24 +8,23 @@ export function guideHTML(): string {
   const rows = SPLITS.map((s) => `<tr><td>${s.name}</td><td>${s.perWeek}</td><td>${s.freq}</td><td>${s.level}</td></tr>`).join('');
   return `
   <article class="guide">
-    <h2>What's the best split?</h2>
-    <p class="lead">Short answer: <b>the one you can recover from and actually stick to.</b> Here's why.</p>
+    <p class="lead">The one you can recover from and actually stick to. Here's why.</p>
 
-    <div class="card tip"><h3>1. Weekly sets matter most</h3>
-      <p>More hard sets per muscle each week gives more growth, with diminishing returns ${cite(4)}. The same goes for strength ${cite(5)}.</p></div>
+    <h3>Weekly sets matter most</h3>
+      <p>More hard sets per muscle each week gives more growth, with diminishing returns ${cite(4)}. The same goes for strength ${cite(5)}.</p>
 
-    <div class="card tip"><h3>2. How often matters less</h3>
-      <p>When weekly sets are equal, training a muscle once a week or 2-3 times a week gives similar growth ${cite(2)}${cite(3)}. An earlier review leaned toward more often, but it had few volume-matched studies ${cite(1)}.</p></div>
+    <h3>How often matters less</h3>
+      <p>When weekly sets are equal, training a muscle once a week or 2-3 times a week gives similar growth ${cite(2)}${cite(3)}. An earlier review leaned toward more often, but it had few volume-matched studies ${cite(1)}.</p>
 
-    <div class="card tip"><h3>3. So why 2x a week?</h3>
-      <p>Not magic, just practical. Fifteen hard sets split over two days are easier to do well than fifteen in one. Strength may like more frequent practice a bit more than size does, but that comes from a preprint, so it's not settled ${cite(6)}.</p></div>
+    <h3>So why 2x a week?</h3>
+      <p>Not magic, just practical. Fifteen hard sets split over two days are easier to do well than fifteen in one. Strength may like more frequent practice a bit more than size does, but that comes from a preprint, so it's not settled ${cite(6)}.</p>
 
-    <div class="card tip"><h3>4. How many sets?</h3>
+    <h3>How many sets?</h3>
       <p>Split-Squad aims for <b>${TARGETS.low}-${TARGETS.high} hard sets per muscle per week</b>. Under ${TARGETS.low} is likely leaving gains behind ${cite(4)}. Past ${TARGETS.high}, the evidence is thin and recovery becomes the limit. A 2022 review suggests 12-20 for trained men ${cite(7)}. Treat this as a working range, not a law.</p>
-      <p class="small">A "hard" set means about 0-4 reps left in the tank. Sets that hit a muscle indirectly (e.g. bench press for triceps) count as half, an assumption you can change in Settings.</p></div>
+      <p class="small">A "hard" set means about 0-4 reps left in the tank. Sets that hit a muscle indirectly (e.g. bench press for triceps) count as half, an assumption you can change in Settings.</p>
 
     <h3>The splits</h3>
-    <table class="tbl"><thead><tr><th>Split</th><th>Days</th><th>Each muscle</th><th>Good for</th></tr></thead><tbody>${rows}</tbody></table>
+    <table><thead><tr><th>Split</th><th>Days</th><th>Each muscle</th><th>Good for</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="small">Pick by days you can train: 3 days → Full Body. 4 → Upper/Lower. 5 → Hybrid or Bro (watch the volume). 6 → PPL x2.</p>
 
     <h3>Where the evidence is thin</h3>

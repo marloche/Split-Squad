@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { splitById } from '../data/splits.ts';
-import { defaultSave, validateSave, describeSave, type Save, type Session } from './save.ts';
+import { defaultSave, validateSave, describeSave, closeDrafts, type Save, type Session } from './save.ts';
 import { today, nextInRotation, upNext } from './rotation.ts';
-import { weeklySets, band } from './volume.ts';
+import { weeklySets, band, shortMuscles } from './volume.ts';
 import { adherence, weekStreak } from './adherence.ts';
 import { weekday, weekStart, addDays } from './dates.ts';
 
@@ -121,7 +121,7 @@ describe('import validation', () => {
   it('round-trips a valid save', () => {
     const s = withSave([sess('2026-12-01', 0, { sets: [{ ex: 'bench', lb: 135, reps: 8, rir: 2 }] })]);
     expect(validateSave(JSON.parse(JSON.stringify(s)))).toEqual(s);
-    expect(describeSave(s)).toBe('1 sessions, 1 sets, 2026-12-01 to 2026-12-01');
+    expect(describeSave(s)).toBe('1 workout, 1 set, 2026-12-01 to 2026-12-01');
   });
 
   it('rejects junk with a reason', () => {
@@ -138,5 +138,28 @@ describe('import validation', () => {
     const s = JSON.parse(JSON.stringify(withSave([]))) as Record<string, unknown>;
     s.evil = '<script>';
     expect('evil' in validateSave(s)).toBe(false);
+  });
+});
+
+describe('presets', () => {
+  it.each(['ul4', 'ppl6', 'hybrid5'])('a full week of %s reaches the low target for every muscle', (id) => {
+    expect(shortMuscles(splitById(id)!, 0.5)).toEqual([]);
+  });
+  it('names the muscles a split leaves short', () => {
+    expect(shortMuscles(splitById('bro5')!, 0.5)).toEqual(['quads', 'hamstrings', 'glutes', 'calves', 'abs']);
+  });
+});
+
+describe('unfinished workouts', () => {
+  it('keeps old ones that have sets, drops empty ones, leaves today alone', () => {
+    const set = { ex: 'bench', lb: 135, reps: 8, rir: null };
+    const s = withSave([
+      sess('2026-12-22', 0, { done: false, sets: [set] }),
+      sess('2026-12-23', 1, { done: false }),
+      sess('2026-12-24', 1, { done: false, sets: [set] }),
+    ]);
+    expect(closeDrafts(s, (x) => x.date < '2026-12-24')).toBe(true);
+    expect(s.sessions.map((x) => [x.date, x.done])).toEqual([['2026-12-22', true], ['2026-12-24', false]]);
+    expect(closeDrafts(s, (x) => x.date < '2026-12-24')).toBe(false);
   });
 });

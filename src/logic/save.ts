@@ -79,11 +79,23 @@ export function validateSave(raw: unknown): Save {
   };
 }
 
+/**
+ * Closes workouts that were never finished: ones with sets count as done, empty ones are dropped.
+ * Returns true if anything changed.
+ */
+export function closeDrafts(save: Save, isOld: (s: Session) => boolean): boolean {
+  const old = save.sessions.filter((s) => !s.done && isOld(s));
+  if (!old.length) return false;
+  for (const s of old) s.done = s.sets.length > 0;
+  save.sessions = save.sessions.filter((s) => s.done || !old.includes(s));
+  return true;
+}
+
 /** Short description for the import confirm: file vs device. */
 export function describeSave(s: Save): string {
   const done = s.sessions.filter((x) => x.done);
   const dates = done.map((x) => x.date).sort();
   const sets = done.reduce((n, x) => n + x.sets.length, 0);
-  const range = dates.length ? `${dates[0]} to ${dates[dates.length - 1]}` : 'no sessions';
-  return `${done.length} sessions, ${sets} sets, ${range}`;
+  const range = dates.length ? `${dates[0]} to ${dates[dates.length - 1]}` : 'nothing logged';
+  return `${done.length} workout${done.length === 1 ? '' : 's'}, ${sets} set${sets === 1 ? '' : 's'}, ${range}`;
 }
